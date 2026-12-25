@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Back to Car widget</title>
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 20px; text-align: center; background: #161718; color: #f2f3f4; font: 17px/1.5 system-ui, sans-serif; }
+a { padding: 14px 24px; border-radius: 10px; background: #2bc46d; color: #0b1f13; font-weight: 600; text-decoration: none; }
+</style>
+<p>You're signed in to Tesla.</p>
+<a id="back" href="#">Return to Car widget</a>
+<script>
+  // Passes Tesla's one-time code to the app on this phone. Nothing is saved or sent anywhere else.
+  const link = "carwidget://callback" + location.search;
+  document.getElementById("back").href = link;
+  history.replaceState(null, "", location.pathname);
+  location.href = link;
+</script>
+</html>
